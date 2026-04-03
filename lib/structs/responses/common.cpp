@@ -1,5 +1,8 @@
 #include "mtx/responses/common.hpp"
 
+#include <iostream>
+#include <mtx/events/event_type.hpp>
+#include <mtx/events/matrixrtc.hpp>
 #include <nlohmann/json.hpp>
 
 #include "mtx/events.hpp"
@@ -210,6 +213,7 @@ parse_room_account_data_events(
             case events::EventType::Typing:
             case events::EventType::Receipt:
             case events::EventType::ImagePackInRoom:
+            case events::EventType::CallMember:
                 continue;
             }
         } catch (std::exception &err) {
@@ -363,6 +367,13 @@ parse_timeline_events(const json &events,
 
                 break;
             }
+
+            case events::EventType::CallMember: {
+                container.emplace_back(events::StateEvent<events::state::CallMember>(e));
+
+                break;
+            }
+
             case events::EventType::KeyVerificationStart: {
                 container.emplace_back(events::RoomEvent<events::msg::KeyVerificationStart>(e));
 
@@ -649,6 +660,8 @@ parse_state_events(const json &events,
     container.clear();
     container.reserve(events.size());
 
+    std::cout << events.size() << std::endl;
+
     for (const auto &e : events) {
         try {
             const auto type = mtx::events::getEventType(e);
@@ -773,6 +786,13 @@ parse_state_events(const json &events,
 
                 break;
             }
+
+            case events::EventType::CallMember: {
+                container.emplace_back(events::StateEvent<events::state::CallMember>());
+
+                break;
+            }
+
             case events::EventType::Unsupported: {
                 container.emplace_back(events::StateEvent<events::Unknown>(e));
 
@@ -942,6 +962,13 @@ parse_stripped_events(const json &events,
 
                 break;
             }
+
+            case events::EventType::CallMember: {
+                container.emplace_back(events::StrippedEvent<events::state::CallMember>(e));
+
+                break;
+            }
+
             case events::EventType::Unsupported: {
                 container.emplace_back(events::StrippedEvent<events::Unknown>(e));
 

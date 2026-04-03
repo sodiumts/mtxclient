@@ -3,6 +3,7 @@
 /// @file
 /// @brief Collections to store multiple events of different types
 
+#include <mtx/events/event_type.hpp>
 #include <variant>
 
 #include "mtx/events.hpp"
@@ -40,6 +41,7 @@
 #include "mtx/events/voip.hpp"
 #include "mtx/events/widget.hpp"
 #include "mtx/pushrules.hpp"
+#include "mtx/events/matrixrtc.hpp"
 
 #include "mtx/events/messages/audio.hpp"
 #include "mtx/events/messages/elementeffect.hpp"
@@ -124,6 +126,7 @@ struct StateEvents
                         mtx::events::StateEvent<mtx::events::state::Widget>,
                         mtx::events::StateEvent<mtx::events::msg::Redacted>,
                         mtx::events::StateEvent<mtx::events::msc2545::ImagePack>,
+                        mtx::events::StateEvent<mtx::events::state::CallMember>,
                         mtx::events::StateEvent<mtx::events::Unknown>>
 {
     using variant::variant;
@@ -153,6 +156,7 @@ struct StrippedEvents
                         mtx::events::StrippedEvent<mtx::events::state::Topic>,
                         mtx::events::StrippedEvent<mtx::events::state::Widget>,
                         mtx::events::StrippedEvent<mtx::events::msg::Redacted>,
+                        mtx::events::StrippedEvent<mtx::events::state::CallMember>,
                         mtx::events::StrippedEvent<mtx::events::Unknown>>
 {
     using variant::variant;
@@ -184,6 +188,7 @@ struct TimelineEvents
                         mtx::events::StateEvent<mtx::events::state::Widget>,
                         mtx::events::StateEvent<mtx::events::msc2545::ImagePack>,
                         mtx::events::StateEvent<mtx::events::msg::Redacted>,
+                        mtx::events::StateEvent<mtx::events::state::CallMember>,
                         mtx::events::EncryptedEvent<mtx::events::msg::Encrypted>,
                         mtx::events::RedactionEvent<mtx::events::msg::Redaction>,
                         mtx::events::Sticker,
@@ -371,6 +376,8 @@ constexpr inline EventType state_content_to_type<mtx::events::state::Topic> = Ev
 template<>
 constexpr inline EventType state_content_to_type<mtx::events::msc2545::ImagePack> =
   EventType::ImagePackInRoom;
+template<>
+constexpr inline EventType state_content_to_type<mtx::events::state::CallMember> = EventType::CallMember;
 
 //! Get the right event type for some type of device message content.
 template<typename Content>

@@ -23,3 +23,4 @@
 #include "responses/users.hpp"
 #include "responses/version.hpp"
 #include "responses/well-known.hpp"
+#include "responses/matrix_openid_token.hpp"

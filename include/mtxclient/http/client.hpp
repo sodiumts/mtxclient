@@ -91,6 +91,8 @@ struct Users;
 struct Version;
 struct Versions;
 struct WellKnown;
+struct MatrixRTCFocusCredentials;
+struct MatrixOpenidToken;
 namespace backup {
 struct SessionBackup;
 struct RoomKeysBackup;
@@ -783,6 +785,10 @@ public:
                                Callback<mtx::responses::Users> callback,
                                int limit = -1);
 
+    void get_matrix_openid_token(
+        Callback<mtx::responses::MatrixOpenidToken> cb
+    );
+
 private:
     template<class Request, class Response>
     void post(const std::string &endpoint,
@@ -891,6 +897,7 @@ MTXCLIENT_SEND_STATE_EVENT_FWD(state::policy_rule::ServerRule)
 MTXCLIENT_SEND_STATE_EVENT_FWD(state::space::Child)
 MTXCLIENT_SEND_STATE_EVENT_FWD(state::space::Parent)
 MTXCLIENT_SEND_STATE_EVENT_FWD(msc2545::ImagePack)
+MTXCLIENT_SEND_STATE_EVENT_FWD(state::CallMember)
 
 #define MTXCLIENT_SEND_ROOM_MESSAGE_FWD(Content)                                                   \
     extern template void mtx::http::Client::send_room_message<Content>(                            \

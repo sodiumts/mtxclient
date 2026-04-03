@@ -136,6 +136,10 @@ MTXCLIENT_INSTANTIATE_JSON_FUNCTIONS(events::AccountDataEvent, msc2545::ImagePac
 MTXCLIENT_INSTANTIATE_JSON_FUNCTIONS(events::Event, presence::Presence)
 
 MTXCLIENT_INSTANTIATE_JSON_FUNCTIONS(events::RedactionEvent, msg::Redaction)
+
+MTXCLIENT_INSTANTIATE_JSON_FUNCTIONS(events::StateEvent, mtx::events::state::CallMember)
+MTXCLIENT_INSTANTIATE_JSON_FUNCTIONS(events::StrippedEvent, mtx::events::state::CallMember)
+
 }
 
 namespace mtx::events::collections {
@@ -237,6 +241,10 @@ from_json(const nlohmann::json &obj, TimelineEvents &e)
         }
         case events::EventType::VectorWidget: {
             e = events::StateEvent<Widget>(obj);
+            break;
+        }
+        case events::EventType::CallMember: {
+            e = events::StateEvent<CallMember>(obj);
             break;
         }
         case events::EventType::RoomPinnedEvents: {

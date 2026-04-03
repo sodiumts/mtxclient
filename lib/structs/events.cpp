@@ -137,6 +137,8 @@ getEventType(const std::string &type)
         return EventType::ImagePackInAccountData;
     else if (type == "im.ponies.emote_rooms")
         return EventType::ImagePackRooms;
+    else if (type == "org.matrix.msc3401.call.member" || type == "m.call.member")
+        return EventType::CallMember;
     else if (type == "")
         throw std::invalid_argument("Empty event type");
     else
@@ -274,6 +276,8 @@ to_string(EventType type)
         return "im.ponies.user_emotes";
     case EventType::ImagePackRooms:
         return "im.ponies.emote_rooms";
+    case EventType::CallMember:
+        return "org.matrix.msc3401.call.member";
     case EventType::Unsupported:
         return "";
     }

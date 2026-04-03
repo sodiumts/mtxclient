@@ -3,6 +3,7 @@
 /// @file
 /// @brief Enumeration of all event types
 
+#include "matrixrtc.hpp"
 #if __has_include(<nlohmann/json_fwd.hpp>)
 #include <nlohmann/json_fwd.hpp>
 #else
@@ -149,6 +150,7 @@ enum class EventType
     ImagePackInAccountData,
     //! m.image_pack.rooms, currently im.ponies.emote_rooms
     ImagePackRooms,
+    CallMember,
 
     //! `m.dummy`, used in crypto for example
     Dummy,

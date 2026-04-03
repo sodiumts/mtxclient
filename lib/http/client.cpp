@@ -2,10 +2,12 @@
 #include "mtx/log.hpp"
 #include "mtxclient/http/client_impl.hpp"
 
+#include <mtx/responses/matrixrtc.hpp>
 #include <nlohmann/json.hpp>
 
 #include <coeurl/client.hpp>
 #include <coeurl/request.hpp>
+#include <nlohmann/json_fwd.hpp>
 #include <utility>
 
 #include "mtxclient/utils.hpp"
@@ -1754,6 +1756,19 @@ Client::search_user_directory(const std::string &search_term,
     post<nlohmann::json, mtx::responses::Users>(
       "/client/v3/user_directory/search", req, std::move(callback));
 }
+void
+Client::get_matrix_openid_token(
+    Callback<mtx::responses::MatrixOpenidToken> cb
+) {
+    nlohmann::json req = nlohmann::json::object();
+    std::cout << "Sending to: " << "/client/v3/user/" + mtx::client::utils::url_encode(user_id_.to_string()) + "/openid/request_token\n";
+    post<nlohmann::json, mtx::responses::MatrixOpenidToken> (
+        "/client/v3/user/" + mtx::client::utils::url_encode(user_id_.to_string()) + "/openid/request_token",
+        req,
+        std::move(cb)
+    );
+}
+
 
 // Template instantiations for the various send functions
 
@@ -1796,6 +1811,7 @@ MTXCLIENT_SEND_STATE_EVENT(state::policy_rule::ServerRule)
 MTXCLIENT_SEND_STATE_EVENT(state::space::Child)
 MTXCLIENT_SEND_STATE_EVENT(state::space::Parent)
 MTXCLIENT_SEND_STATE_EVENT(msc2545::ImagePack)
+MTXCLIENT_SEND_STATE_EVENT(state::CallMember)
 
 #define MTXCLIENT_SEND_ROOM_MESSAGE(Content)                                                       \
     template void mtx::http::Client::send_room_message<Content>(                                   \
