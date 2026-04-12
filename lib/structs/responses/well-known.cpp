@@ -14,6 +14,17 @@ from_json(const json &obj, WellKnown &response)
 
     if (obj.count("m.identity_server"))
         response.identity_server = obj.at("m.identity_server").get<ServerInformation>();
+
+    if (obj.contains("org.matrix.msc4143.rtc_foci")) {
+        response.rtc_transports = obj.at("org.matrix.msc4143.rtc_foci").get<std::vector<RTCFoci>>();
+    }
+}
+
+void
+from_json(const json &obj, RTCFoci &transport)
+{
+    transport.type = obj.at("type").get<std::string>();
+    transport.data = obj;
 }
 
 void
