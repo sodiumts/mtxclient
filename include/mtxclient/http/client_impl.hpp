@@ -258,20 +258,9 @@ mtx::http::Client::get_state(const std::string &room_id, Callback<mtx::responses
     const auto api_path = "/client/v3/rooms/" + mtx::client::utils::url_encode(room_id) + "/state";
 
     get<mtx::responses::StateEvents>(api_path,
-            [cb = std::move(cb)](const mtx::responses::StateEvents &res,
-                                 HeaderFields,
-                                 RequestErr err)
-            {
-                std::cout << "State events in room:\n";
-
-                for (const auto &state_event : res.events) {
-                    std::visit([](const auto &e) {
-                        std::cout << "State event: type: " << to_string(e.type) << " state_key=" << e.state_key << "\n";
-                    }, state_event);
-                }
-
-                cb(res, err);
-            });
+                                     [cb = std::move(cb)](const mtx::responses::StateEvents &res,
+                                                          HeaderFields,
+                                                          RequestErr err) { cb(res, err); });
 }
 
 template<class Payload>

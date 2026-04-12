@@ -229,6 +229,7 @@ target_sources(matrix_client
  lib/structs/events/create.cpp
  lib/structs/events/encrypted.cpp
  lib/structs/events/encryption.cpp
+ lib/structs/events/call_encryption.cpp
  lib/structs/events/guest_access.cpp
  lib/structs/events/history_visibility.cpp
  lib/structs/events/join_rules.cpp

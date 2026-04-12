@@ -16,6 +16,7 @@
 #include "mtx/events/create.hpp"
 #include "mtx/events/encrypted.hpp"
 #include "mtx/events/encryption.hpp"
+#include "mtx/events/call_encryption.hpp"
 #include "mtx/events/ephemeral/receipt.hpp"
 #include "mtx/events/ephemeral/typing.hpp"
 #include "mtx/events/guest_access.hpp"
@@ -78,6 +79,7 @@ struct DeviceEvents
                         mtx::events::DeviceEvent<mtx::events::msg::KeyVerificationMac>,
                         mtx::events::DeviceEvent<mtx::events::msg::SecretRequest>,
                         mtx::events::DeviceEvent<mtx::events::msg::SecretSend>,
+                        mtx::events::DeviceEvent<mtx::events::msg::CallEncryptionKeys>,
                         mtx::events::DeviceEvent<mtx::events::Unknown>>
 {
     using variant::variant;
@@ -430,6 +432,10 @@ constexpr inline EventType to_device_content_to_type<mtx::events::msg::SecretSen
 template<>
 constexpr inline EventType to_device_content_to_type<mtx::events::msg::SecretRequest> =
   EventType::SecretRequest;
+template<>
+constexpr inline EventType to_device_content_to_type<mtx::events::msg::CallEncryptionKeys> =
+  EventType::CallEncryptionKeys;
+
 
 //! Get the right event type for some type of account_data event content.
 template<typename Content>

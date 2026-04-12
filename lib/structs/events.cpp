@@ -26,6 +26,8 @@ getEventType(const std::string &type)
         return EventType::KeyVerificationMac;
     else if (type == "m.key.verification.cancel")
         return EventType::KeyVerificationCancel;
+    else if (type == "io.element.call.encryption_keys")
+        return EventType::CallEncryptionKeys;
     else if (type == "m.reaction")
         return EventType::Reaction;
     else if (type == "m.room_key")
@@ -165,6 +167,8 @@ to_string(EventType type)
         return "m.key.verification.done";
     case EventType::KeyVerificationMac:
         return "m.key.verification.mac";
+    case EventType::CallEncryptionKeys:
+        return "io.element.call.encryption_keys";
     case EventType::Reaction:
         return "m.reaction";
     case EventType::RoomKey:

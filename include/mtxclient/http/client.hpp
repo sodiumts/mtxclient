@@ -956,6 +956,7 @@ MTXCLIENT_SEND_TO_DEVICE_FWD(mtx::events::msg::KeyVerificationAccept)
 MTXCLIENT_SEND_TO_DEVICE_FWD(mtx::events::msg::KeyVerificationCancel)
 MTXCLIENT_SEND_TO_DEVICE_FWD(mtx::events::msg::KeyVerificationKey)
 MTXCLIENT_SEND_TO_DEVICE_FWD(mtx::events::msg::KeyVerificationMac)
+MTXCLIENT_SEND_TO_DEVICE_FWD(mtx::events::msg::CallEncryptionKeys)
 MTXCLIENT_SEND_TO_DEVICE_FWD(mtx::events::msg::SecretSend)
 MTXCLIENT_SEND_TO_DEVICE_FWD(mtx::events::msg::SecretRequest)
 

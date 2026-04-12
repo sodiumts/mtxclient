@@ -33,6 +33,8 @@ enum class EventType
     KeyVerificationReady,
     /// m.key.verification.done,
     KeyVerificationDone,
+    /// io.element.call.encryption_keys
+    CallEncryptionKeys,
     /// m.reaction,
     Reaction,
     /// m.room_key

@@ -112,6 +112,7 @@ MTXCLIENT_INSTANTIATE_JSON_FUNCTIONS(events::DeviceEvent, mtx::events::msg::KeyR
 MTXCLIENT_INSTANTIATE_JSON_FUNCTIONS(events::DeviceEvent, mtx::events::msg::SecretRequest)
 MTXCLIENT_INSTANTIATE_JSON_FUNCTIONS(events::DeviceEvent, mtx::events::msg::SecretSend)
 MTXCLIENT_INSTANTIATE_JSON_FUNCTIONS(events::DeviceEvent, mtx::events::msg::Dummy)
+MTXCLIENT_INSTANTIATE_JSON_FUNCTIONS(events::DeviceEvent, mtx::events::msg::CallEncryptionKeys)
 MTXCLIENT_INSTANTIATE_JSON_FUNCTIONS(events::DeviceEvent, Unknown)
 
 MTXCLIENT_INSTANTIATE_JSON_FUNCTIONS(events::EphemeralEvent, ephemeral::Typing)
@@ -419,6 +420,7 @@ from_json(const nlohmann::json &obj, TimelineEvents &e)
         case events::EventType::NhekoEventExpiry:
         case events::EventType::ImagePackInAccountData:
         case events::EventType::ImagePackRooms:
+        case events::EventType::CallEncryptionKeys:
         case events::EventType::Dummy:
             break;
         }

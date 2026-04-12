@@ -2,6 +2,7 @@
 #include "mtx/log.hpp"
 #include "mtxclient/http/client_impl.hpp"
 
+#include <mtx/events/call_encryption.hpp>
 #include <mtx/responses/matrixrtc.hpp>
 #include <nlohmann/json.hpp>
 
@@ -71,8 +72,12 @@ mtx::http::Client::prepare_headers(bool requires_auth)
 std::string
 mtx::http::Client::endpoint_to_url(const std::string &endpoint, const char *endpoint_namespace)
 {
-    return protocol_ + "://" + server_ + ":" + std::to_string(port_) + endpoint_namespace +
+    auto res = protocol_ + "://" + server_ + ":" + std::to_string(port_) + endpoint_namespace +
            endpoint;
+
+    std::cout << "Making request to: " << res << std::endl;
+
+    return res;
 }
 
 void
@@ -1761,7 +1766,6 @@ Client::get_matrix_openid_token(
     Callback<mtx::responses::MatrixOpenidToken> cb
 ) {
     nlohmann::json req = nlohmann::json::object();
-    std::cout << "Sending to: " << "/client/v3/user/" + mtx::client::utils::url_encode(user_id_.to_string()) + "/openid/request_token\n";
     post<nlohmann::json, mtx::responses::MatrixOpenidToken> (
         "/client/v3/user/" + mtx::client::utils::url_encode(user_id_.to_string()) + "/openid/request_token",
         req,
@@ -1871,6 +1875,7 @@ MTXCLIENT_SEND_TO_DEVICE(mtx::events::msg::KeyVerificationAccept)
 MTXCLIENT_SEND_TO_DEVICE(mtx::events::msg::KeyVerificationCancel)
 MTXCLIENT_SEND_TO_DEVICE(mtx::events::msg::KeyVerificationKey)
 MTXCLIENT_SEND_TO_DEVICE(mtx::events::msg::KeyVerificationMac)
+MTXCLIENT_SEND_TO_DEVICE(mtx::events::msg::CallEncryptionKeys)
 MTXCLIENT_SEND_TO_DEVICE(mtx::events::msg::SecretSend)
 MTXCLIENT_SEND_TO_DEVICE(mtx::events::msg::SecretRequest)
 

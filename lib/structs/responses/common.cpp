@@ -1,6 +1,7 @@
 #include "mtx/responses/common.hpp"
 
 #include <iostream>
+#include <mtx/events/call_encryption.hpp>
 #include <mtx/events/event_type.hpp>
 #include <mtx/events/matrixrtc.hpp>
 #include <nlohmann/json.hpp>
@@ -169,6 +170,7 @@ parse_room_account_data_events(
             case events::EventType::KeyVerificationAccept:
             case events::EventType::KeyVerificationKey:
             case events::EventType::KeyVerificationMac:
+            case events::EventType::CallEncryptionKeys:
             case events::EventType::SecretRequest:
             case events::EventType::SecretSend:
             case events::EventType::Presence:
@@ -546,6 +548,7 @@ parse_timeline_events(const json &events,
             case events::EventType::NhekoInvitePermissions:
             case events::EventType::ImagePackRooms:
             case events::EventType::ImagePackInAccountData:
+            case events::EventType::CallEncryptionKeys:
             case events::EventType::Dummy:
                 continue;
             }
@@ -644,6 +647,9 @@ parse_device_events(const json &events,
                 container.emplace_back(events::DeviceEvent<events::Unknown>(e));
 
                 break;
+            case events::EventType::CallEncryptionKeys:
+                container.emplace_back(events::DeviceEvent<events::msg::CallEncryptionKeys>(e));
+                break;
             default:
                 continue;
             }
@@ -659,8 +665,6 @@ parse_state_events(const json &events,
 {
     container.clear();
     container.reserve(events.size());
-
-    std::cout << events.size() << std::endl;
 
     for (const auto &e : events) {
         try {
@@ -818,6 +822,7 @@ parse_state_events(const json &events,
             case events::EventType::KeyVerificationAccept:
             case events::EventType::KeyVerificationKey:
             case events::EventType::KeyVerificationMac:
+            case events::EventType::CallEncryptionKeys:
             case events::EventType::SecretRequest:
             case events::EventType::SecretSend:
             case events::EventType::CallInvite:
@@ -995,6 +1000,7 @@ parse_stripped_events(const json &events,
             case events::EventType::KeyVerificationAccept:
             case events::EventType::KeyVerificationKey:
             case events::EventType::KeyVerificationMac:
+            case events::EventType::CallEncryptionKeys:
             case events::EventType::SecretRequest:
             case events::EventType::SecretSend:
             case events::EventType::CallInvite:
