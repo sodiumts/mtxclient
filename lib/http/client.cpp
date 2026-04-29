@@ -3,7 +3,7 @@
 #include "mtxclient/http/client_impl.hpp"
 
 #include <mtx/events/call_encryption.hpp>
-#include <mtx/responses/matrixrtc.hpp>
+#include <mtx/responses/matrix_openid_token.hpp>
 #include <nlohmann/json.hpp>
 
 #include <coeurl/client.hpp>
